@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decoder · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="util.css">
+  <script type="module" src="decode.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Decoder</h1>
+    <p class="lead">Certificati X.509, CSR e chiavi (PEM o DER base64), JWT, Base64, URL, esadecimale, timestamp Unix e hash.</p>
+
+    <form id="decode-form" class="tool" autocomplete="off">
+      <label>Tipo
+        <select name="mode">
+          <option value="auto">Rilevamento automatico</option>
+          <option value="pem">Certificato / CSR / chiave</option>
+          <option value="jwt">JWT</option>
+          <option value="base64">Base64 / Base64url</option>
+          <option value="url">URL encoding</option>
+          <option value="hex">Esadecimale ↔ testo</option>
+          <option value="ts">Timestamp Unix ↔ data</option>
+          <option value="hash">Hash (SHA-1/256/512)</option>
+        </select>
+      </label>
+      <label id="dir-label">Operazione
+        <select name="op">
+          <option value="dec">Decodifica</option>
+          <option value="enc">Codifica</option>
+        </select>
+      </label>
+      <label class="full">Dati
+        <textarea id="input" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;…"></textarea>
+      </label>
+      <button type="submit">Decodifica</button>
+      <span class="muted">Il contenuto non finisce nell'URL. Certificati e chiavi sono analizzati dal server: la chiave non viene salvata né registrata; tutto il resto è elaborato solo nel browser.</span>
+    </form>
+
+    <div id="out"></div>
+  </main>
+</body>
+</html>

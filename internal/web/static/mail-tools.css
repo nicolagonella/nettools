@@ -1,0 +1,12 @@
+/* Extra styles for the mail tools (records generator). */
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.tabs button { background: var(--surface-2); color: var(--muted); --edge: var(--border); --drop: none; }
+.tabs button:hover:not(:disabled) { background: var(--surface-2); color: var(--yellow); }
+.tabs button.active { background: var(--pink); color: #fff; --edge: #000; --drop: inset -4px -4px 0 0 #b02a6c; }
+button.secondary { background: var(--surface-2); color: var(--accent); padding: 8px 12px; --edge: var(--border); --drop: none; }
+button.secondary:hover:not(:disabled) { background: var(--surface-2); color: var(--yellow); }
+.out-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.out-head h2 { margin: 0; }
+.out-actions { display: flex; gap: 8px; }
+pre.record { white-space: pre-wrap; word-break: break-all; }
+form.tool select, form.tool input[type=text] { min-width: 8em; }

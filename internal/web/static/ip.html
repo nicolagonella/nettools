@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il mio IP · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="util.css">
+  <script type="module" src="ip.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Il mio IP</h1>
+    <p class="lead">Indirizzo pubblico con cui raggiungi questo server, PTR e header della richiesta.</p>
+
+    <form id="ip-form" class="tool" autocomplete="off">
+      <button type="submit">Aggiorna</button>
+    </form>
+
+    <div id="out"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blacklist · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="blacklist.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Blacklist (DNSBL)</h1>
+    <p class="lead">Controlla un IP (v4 o v6) o un dominio sulle principali blacklist. Per un dominio vengono
+      controllati anche gli IP dei suoi MX e il record A (al massimo 6 indirizzi).</p>
+
+    <form id="bl-form" class="tool" autocomplete="off">
+      <label class="grow">IP o dominio
+        <input type="text" name="q" placeholder="192.0.2.1, 2001:db8::1 o example.com" required autofocus>
+      </label>
+      <button type="submit">Controlla</button>
+    </form>
+
+    <div id="out"></div>
+  </main>
+</body>
+</html>

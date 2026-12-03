@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zona e DNSSEC · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="zone.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Zona e DNSSEC</h1>
+    <p class="lead">Delega NS, server autoritativi (lame, ricorsione aperta), seriali SOA, trasferimento di zona e catena DNSSEC.</p>
+
+    <form id="zone-form" class="tool" autocomplete="off">
+      <label class="grow">Dominio
+        <input type="text" name="domain" placeholder="example.com" required autofocus>
+      </label>
+      <button type="submit">Analizza</button>
+    </form>
+
+    <div id="out"></div>
+  </main>
+</body>
+</html>

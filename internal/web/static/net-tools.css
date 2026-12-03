@@ -1,0 +1,6 @@
+/* Shared by tls.html, http.html, ports.html. */
+h3.sub { margin: 18px 0 8px; }
+td small, p.note { color: var(--muted); font-size: 17px; }
+p.note { margin: 8px 0 0; }
+tr.dim td { color: var(--muted); }
+td.nowrap { white-space: nowrap; }

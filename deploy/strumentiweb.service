@@ -1,0 +1,28 @@
+[Unit]
+Description=Strumenti web per sistemisti (DNS, posta)
+After=network-online.target unbound.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/strumentiweb
+EnvironmentFile=-/etc/default/strumentiweb
+Restart=on-failure
+DynamicUser=yes
+
+# Hardening. In un LXC non privilegiato alcune opzioni possono fallire:
+# se il servizio non parte, commentarle una alla volta (journalctl -u strumentiweb).
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

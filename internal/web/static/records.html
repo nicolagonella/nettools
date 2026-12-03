@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generatore record · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mail-tools.css">
+  <script type="module" src="records.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Generatore e validatore di record</h1>
+    <p class="lead">Costruisci record SPF, DMARC, MTA-STS, TLS-RPT e BIMI, oppure incolla un record esistente e validalo.
+      La validazione usa gli stessi controlli del report posta: gli include SPF vengono risolti davvero.</p>
+
+    <div class="tabs" id="tabs">
+      <button type="button" data-type="spf">SPF</button>
+      <button type="button" data-type="dmarc">DMARC</button>
+      <button type="button" data-type="mta-sts">MTA-STS</button>
+      <button type="button" data-type="tls-rpt">TLS-RPT</button>
+      <button type="button" data-type="bimi">BIMI</button>
+    </div>
+
+    <form id="common" class="tool" autocomplete="off">
+      <label class="grow">Dominio
+        <input type="text" name="d" placeholder="example.com" autofocus>
+      </label>
+      <input type="hidden" name="t" value="spf">
+    </form>
+
+    <form class="tool builder" data-type="spf" autocomplete="off" hidden>
+      <label class="check"><input type="checkbox" name="mx" checked> mx (i server MX)</label>
+      <label class="check"><input type="checkbox" name="a"> a (l'IP del dominio)</label>
+      <label class="grow">include
+        <input type="text" name="include" placeholder="_spf.google.com spf.protection.outlook.com">
+      </label>
+      <label class="grow">ip4
+        <input type="text" name="ip4" placeholder="192.0.2.10 198.51.100.0/24">
+      </label>
+      <label class="grow">ip6
+        <input type="text" name="ip6" placeholder="2001:db8::/48">
+      </label>
+      <label>Altri mittenti
+        <select name="all">
+          <option value="~all">~all (softfail)</option>
+          <option value="-all">-all (rifiuta)</option>
+          <option value="?all">?all (neutral)</option>
+        </select>
+      </label>
+    </form>
+
+    <form class="tool builder" data-type="dmarc" autocomplete="off" hidden>
+      <label>Policy (p)
+        <select name="p">
+          <option value="none">none (monitoraggio)</option>
+          <option value="quarantine">quarantine</option>
+          <option value="reject">reject</option>
+        </select>
+      </label>
+      <label>Sottodomini (sp)
+        <select name="sp">
+          <option value="">come p</option>
+          <option value="none">none</option>
+          <option value="quarantine">quarantine</option>
+          <option value="reject">reject</option>
+        </select>
+      </label>
+      <label>pct
+        <input type="number" name="pct" min="0" max="100" value="100">
+      </label>
+      <label class="grow">Report aggregati (rua)
+        <input type="text" name="rua" placeholder="dmarc@example.com">
+      </label>
+      <label class="grow">Report forensi (ruf)
+        <input type="text" name="ruf" placeholder="facoltativo">
+      </label>
+      <label>adkim
+        <select name="adkim"><option value="r">relaxed</option><option value="s">strict</option></select>
+      </label>
+      <label>aspf
+        <select name="aspf"><option value="r">relaxed</option><option value="s">strict</option></select>
+      </label>
+      <label>fo (con ruf)
+        <select name="fo">
+          <option value="0">0: tutti falliscono</option>
+          <option value="1">1: uno fallisce</option>
+          <option value="d">d: DKIM fallisce</option>
+          <option value="s">s: SPF fallisce</option>
+        </select>
+      </label>
+    </form>
+
+    <form class="tool builder" data-type="mta-sts" autocomplete="off" hidden>
+      <label>mode
+        <select name="mode">
+          <option value="testing">testing</option>
+          <option value="enforce">enforce</option>
+          <option value="none">none</option>
+        </select>
+      </label>
+      <label class="grow">mx (uno per voce, ammesso *.dominio)
+        <input type="text" name="mx" placeholder="mx1.example.com *.mail.example.net">
+      </label>
+      <button type="button" class="secondary" id="load-mx">Leggi MX dal DNS</button>
+      <label>max_age (s)
+        <input type="number" name="max_age" min="0" max="31557600" value="604800">
+      </label>
+      <label>id
+        <input type="text" name="id" size="16">
+      </label>
+      <button type="button" class="secondary" id="new-id">Nuovo id</button>
+    </form>
+
+    <form class="tool builder" data-type="tls-rpt" autocomplete="off" hidden>
+      <label class="grow">Destinatari dei report (rua)
+        <input type="text" name="rua" placeholder="tlsrpt@example.com o https://…">
+      </label>
+    </form>
+
+    <form class="tool builder" data-type="bimi" autocomplete="off" hidden>
+      <label class="grow">Logo SVG Tiny PS (l=)
+        <input type="text" name="l" placeholder="https://example.com/bimi/logo.svg">
+      </label>
+      <label class="grow">Certificato VMC/CMC (a=)
+        <input type="text" name="a" placeholder="https://example.com/bimi/vmc.pem (facoltativo)">
+      </label>
+    </form>
+
+    <section class="card">
+      <div class="out-head">
+        <h2>Record</h2>
+        <div class="out-actions">
+          <button type="button" class="secondary" id="copy">Copia</button>
+          <button type="button" id="validate">Valida</button>
+        </div>
+      </div>
+      <pre class="record" id="zone"></pre>
+      <form class="tool" id="value-form" autocomplete="off">
+        <label class="full">Valore del record (generato dal modulo; puoi anche incollare un record esistente)
+          <textarea name="value" rows="3" spellcheck="false"></textarea>
+        </label>
+        <label class="full" id="policy-label" hidden>Policy da pubblicare su <span id="policy-url"></span>
+          <textarea name="policy" rows="6" spellcheck="false"></textarea>
+        </label>
+      </form>
+      <p class="muted" id="copy-msg"></p>
+    </section>
+
+    <div id="out"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calcolo subnet · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="util.css">
+  <script type="module" src="subnet.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Calcolo subnet</h1>
+    <p class="lead">IPv4 e IPv6: rete, broadcast, host, maschere, zona inversa, suddivisione e aggregazione. Calcolato nel browser.</p>
+
+    <form id="subnet-form" class="tool" autocomplete="off">
+      <label class="grow">Indirizzo e prefisso o maschera
+        <input type="text" name="q" placeholder="192.168.10.77/22 · 10.0.0.1 255.255.240.0 · 2001:db8::1/48" required autofocus>
+      </label>
+      <label>Suddividi in /
+        <input type="number" name="split" min="1" max="128" placeholder="24">
+      </label>
+      <label>Contiene l'IP?
+        <input type="text" name="contains" placeholder="192.168.9.10" size="18">
+      </label>
+      <button type="submit">Calcola</button>
+    </form>
+
+    <div id="out"></div>
+
+    <h2>Aggregazione</h2>
+    <p class="muted">Un prefisso per riga (anche separati da spazi o virgole), IPv4 e IPv6: restituisce la lista minima di prefissi che copre esattamente gli stessi indirizzi.</p>
+    <form id="agg-form" class="tool" autocomplete="off">
+      <label class="full">Prefissi
+        <textarea name="agg" spellcheck="false" placeholder="10.0.0.0/25&#10;10.0.0.128/25&#10;10.0.1.0/24"></textarea>
+      </label>
+      <button type="submit">Aggrega</button>
+    </form>
+
+    <div id="agg-out"></div>
+  </main>
+</body>
+</html>

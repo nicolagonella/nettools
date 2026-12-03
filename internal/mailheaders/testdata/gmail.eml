@@ -1,0 +1,47 @@
+Delivered-To: mario.rossi@gmail.com
+Received: by 2002:a05:6a10:8c4a:b0:5a1:1234:abcd with SMTP id x10csp123456pxb;
+        Thu, 3 Dec 2026 08:20:05 -0800 (PST)
+X-Received: by 2002:a17:907:1234:b0:a1b:2c3d:4e5f with SMTP id abc123.1.1733241605000;
+        Thu, 03 Dec 2026 08:20:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1733241605; cv=none;
+        d=google.com; s=arc-20240605;
+        b=AbCdEf==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@example.it header.s=sel1 header.b=Xyz123;
+       spf=pass (google.com: domain of bounce@mail.example.it designates 203.0.113.25 as permitted sender) smtp.mailfrom=bounce@mail.example.it;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=example.it
+Return-Path: <bounce@mail.example.it>
+Received: from mail.example.it (mail.example.it. [185.60.10.25])
+        by mx.google.com with ESMTPS id a1b2c3d4e5.2026.12.03.08.20.04
+        for <mario.rossi@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:20:04 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce@mail.example.it designates 185.60.10.25 as permitted sender) client-ip=185.60.10.25;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@example.it header.s=sel1 header.b=Xyz123;
+       spf=pass (google.com: domain of bounce@mail.example.it designates 185.60.10.25 as permitted sender) smtp.mailfrom=bounce@mail.example.it;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=example.it
+Received: from [192.168.1.20] (host-93-40-1-2.business.example.net [93.40.1.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	(No client certificate requested)
+	(Authenticated sender: info@example.it)
+	by mail.example.it (Postfix) with ESMTPSA id 4Y3abc0XyZz1;
+	Thu,  3 Dec 2026 17:12:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=example.it; s=sel1;
+	t=1733241150; h=from:to:subject:date:message-id;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Xyz123abc
+	 def456==
+From: "Ufficio Vendite" <info@example.it>
+To: Mario Rossi <mario.rossi@gmail.com>
+Reply-To: offerte@altro-dominio.com
+Subject: =?UTF-8?Q?Offerta_speciale_=E2=82=AC?=
+Date: Thu, 3 Dec 2026 17:12:29 +0100
+Message-ID: <abc123@example.it>
+User-Agent: Mozilla Thunderbird
+X-Spam-Status: No, score=-0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Buongiorno,
+Received: from fake (body line, must be ignored)

@@ -1,0 +1,9 @@
+/* Styles for the utility pages (subnet, decoder, il mio IP). */
+.bigip { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.bigip .ip { font: 22px/1.4 var(--pixel); color: var(--yellow); text-shadow: 3px 3px 0 var(--pink); word-break: break-all; }
+button.secondary { background: var(--surface-2); color: var(--accent); padding: 8px 12px; --edge: var(--border); --drop: none; }
+button.secondary:hover:not(:disabled) { background: var(--surface-2); color: var(--yellow); }
+.bits { font-family: var(--mono); white-space: pre; }
+.bits .net { color: var(--pink); }
+.card h3 { margin: 16px 0 8px; }
+main.wrap > h2 { margin: 32px 0 10px; }

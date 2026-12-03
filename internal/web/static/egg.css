@@ -1,0 +1,51 @@
+/* Easter egg (egg.js): arcade "HIGH SCORES" screen. */
+footer.bottom .coin { cursor: default; user-select: none; }
+.egg {
+  position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 18px;
+  background: #07061aee; cursor: pointer; outline: none;
+}
+.egg-box {
+  --edge: var(--yellow); background: var(--bg-deep); padding: 28px 32px; max-width: 760px; width: 100%;
+  box-shadow: 0 calc(-1 * var(--px)) 0 0 var(--edge), 0 var(--px) 0 0 var(--edge),
+              calc(-1 * var(--px)) 0 0 0 var(--edge), var(--px) 0 0 0 var(--edge), 8px 8px 0 4px var(--pink);
+  animation: egg-in .5s steps(5); position: relative; z-index: 1;
+}
+/* Pterodactyls (egg.js sky()): --y, --w, --dur, --delay, --flap set per bird. */
+.egg-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ptero { position: absolute; left: 0; top: var(--y); width: var(--w); z-index: 0;
+  animation: ptero-ltr var(--dur) linear var(--delay) infinite; }
+.ptero.rtl { animation-name: ptero-rtl; }
+.ptero.rtl svg { transform: scaleX(-1); }
+.ptero.front { z-index: 2; filter: drop-shadow(4px 4px 0 #07061a); }
+.ptero-bob { animation: ptero-bob 1.7s ease-in-out infinite alternate; }
+.ptero svg { display: block; width: 100%; height: auto; }
+.ptero .b { fill: var(--pink); }
+.ptero .w { fill: var(--info); }
+.ptero .e { fill: var(--yellow); }
+.ptero .f1 { animation: ptero-flap var(--flap) steps(1) infinite; }
+.ptero .f2 { animation: ptero-flap var(--flap) steps(1) infinite reverse; }
+@keyframes ptero-ltr { from { transform: translateX(-160px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes ptero-rtl { from { transform: translateX(calc(100vw + 20px)); } to { transform: translateX(-160px); } }
+@keyframes ptero-bob { from { transform: translateY(-14px); } to { transform: translateY(14px); } }
+@keyframes ptero-flap { 50% { opacity: 0; } }
+.egg-title { font: 18px/1.6 var(--pixel); color: var(--yellow); text-align: center; margin: 0 0 22px; text-shadow: 3px 3px 0 var(--pink); }
+.egg table { width: 100%; border-collapse: collapse; font-size: 24px; }
+.egg td { padding: 3px 10px; color: var(--accent); white-space: nowrap; }
+.egg td.egg-score { color: var(--text); text-align: right; }
+.egg td.egg-note { color: var(--muted); white-space: normal; font-size: 20px; }
+.egg tr.egg-top td { color: var(--yellow); animation: egg-rainbow 1.2s steps(1) infinite; }
+.egg tr.egg-top td.egg-note { color: var(--pink); }
+.egg-uptime { font: 9px/2 var(--pixel); color: var(--ok); text-align: center; margin: 22px 0 6px; }
+.egg-press { font: 9px/2 var(--pixel); color: var(--pink); text-align: center; margin: 0; animation: blink 1s steps(1) infinite; }
+@keyframes egg-in { from { transform: scale(.2); opacity: 0; } }
+@keyframes egg-rainbow { 33% { color: var(--accent); } 66% { color: var(--ok); } }
+@media (prefers-reduced-motion: reduce) {
+  .egg-box, .egg tr.egg-top td, .egg-press { animation: none; }
+  .egg-sky { display: none; }
+}
+@media (max-width: 560px) {
+  .egg-box { padding: 20px 14px; }
+  .egg table { font-size: 20px; }
+  .egg td { padding: 2px 5px; }
+  .egg td.egg-note { font-size: 17px; }
+}

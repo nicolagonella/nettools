@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controllo TLS · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="net-tools.css">
+  <script type="module" src="tls.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Controllo TLS</h1>
+    <p class="lead">Certificato e catena, versioni di TLS supportate, cifrari, OCSP stapling e ALPN. Supporta STARTTLS per SMTP, IMAP, POP3, FTP e XMPP. I test usano il client TLS di Go: SSLv3 e alcuni cifrari molto vecchi non vengono provati.</p>
+
+    <form id="tls-form" class="tool" autocomplete="off">
+      <label class="grow">Host o IP
+        <input type="text" name="host" placeholder="example.com" required autofocus>
+      </label>
+      <label>Porta
+        <input type="number" name="port" min="1" max="65535" value="443">
+      </label>
+      <label>STARTTLS
+        <select name="starttls">
+          <option value="auto">Automatico</option>
+          <option value="none">Nessuno (TLS diretto)</option>
+          <option value="smtp">SMTP</option>
+          <option value="imap">IMAP</option>
+          <option value="pop3">POP3</option>
+          <option value="ftp">FTP</option>
+          <option value="xmpp">XMPP</option>
+        </select>
+      </label>
+      <button type="submit">Analizza</button>
+    </form>
+
+    <div id="out"></div>
+  </main>
+</body>
+</html>

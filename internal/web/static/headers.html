@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisi header · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="headers.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Analisi header</h1>
+    <p class="lead">Incolla gli header di un messaggio (in Gmail «Mostra originale», in Outlook «Proprietà → Intestazioni
+      Internet»): percorso con i ritardi, esiti SPF/DKIM/DMARC, allineamento e verdetti antispam.
+      Gli header non vengono salvati né inseriti nell'URL.</p>
+
+    <form id="hdr-form" class="tool" autocomplete="off">
+      <label class="full">Header del messaggio
+        <textarea name="headers" rows="14" spellcheck="false" required placeholder="Received: from …&#10;Authentication-Results: …&#10;From: …"></textarea>
+      </label>
+      <label class="check"><input type="checkbox" name="blacklist" checked> Controlla l'IP di origine sulle blacklist</label>
+      <button type="submit">Analizza</button>
+    </form>
+
+    <div id="out"></div>
+  </main>
+</body>
+</html>

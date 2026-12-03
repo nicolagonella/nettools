@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controllo posta · Strumenti</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="mail.js"></script>
+  <script type="module" src="egg.js?v=3"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="img/peresempio.png" alt="peresempio" width="121" height="40"><span>STRUMENTI</span></a>
+    <nav id="nav"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <h1>Controllo posta</h1>
+    <p class="lead">MX, SPF, DMARC, DKIM, MTA-STS, TLS-RPT, BIMI e test STARTTLS sugli MX.</p>
+
+    <form id="mail-form" class="tool" autocomplete="off">
+      <label class="grow">Dominio
+        <input type="text" name="domain" placeholder="example.com" required autofocus>
+      </label>
+      <label>Selettori DKIM (opzionali)
+        <input type="text" name="selectors" placeholder="s1, google" size="22">
+      </label>
+      <label class="check"><input type="checkbox" name="smtp" checked> Test SMTP</label>
+      <button type="submit">Analizza</button>
+    </form>
+
+    <div id="out"></div>
+  </main>
+</body>
+</html>
