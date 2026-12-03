@@ -2,6 +2,8 @@
 
 Strumenti web per sistemisti:
 
+![Controllo posta di google.com](docs/screenshot.png)
+
 - **DNS**: ricerca record (con confronto tra resolver), zona e DNSSEC (delega, server
   autoritativi, seriali SOA, AXFR aperto, catena DNSSEC), propagazione su ~15 resolver
   pubblici, whois via RDAP per domini, IP e ASN.
@@ -44,3 +46,10 @@ Se `cloudflared` gira in un altro container, impostare `STRUMENTIWEB_LISTEN=0.0.
 e limitare la porta con il firewall di Proxmox.
 
 Verifica della porta 25 in uscita: `nc -vz gmail-smtp-in.l.google.com 25`.
+
+## Licenza
+
+Codice sotto licenza [MIT](LICENSE). Sono esclusi il logo e la favicon peresempio
+(`internal/web/static/img/peresempio.png`, `internal/web/static/favicon.ico`), marchi di
+peresempio, e i font Press Start 2P e VT323 in `internal/web/static/fonts`, distribuiti
+sotto SIL Open Font License (testi della licenza nella stessa cartella).
